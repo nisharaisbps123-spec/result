@@ -40,8 +40,12 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
   const chartConfig = {
     percentage: {
       label: "Percentage",
-      color: "hsl(var(--primary))",
     },
+    Maths: { color: "hsl(var(--chart-1))" },
+    Science: { color: "hsl(var(--chart-2))" },
+    English: { color: "hsl(var(--chart-3))" },
+    History: { color: "hsl(var(--chart-4))" },
+    Geography: { color: "hsl(var(--chart-5))" },
   } satisfies ChartConfig;
 
   return (
@@ -61,7 +65,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
             </div>
           </div>
           <div className="text-right">
-            <h2 className="text-xl font-bold text-accent font-headline tracking-wide">REPORT CARD</h2>
+            <h2 className="text-xl font-bold text-accent font-headline tracking-wide" style={{ letterSpacing: '0.1em' }}>REPORT CARD</h2>
             <p className="text-base font-semibold">{examType} Examination</p>
           </div>
         </header>
@@ -74,11 +78,11 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 <AvatarFallback><User className="h-12 w-12 text-gray-500"/></AvatarFallback>
             </Avatar>
             <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs w-full">
-              <div className="col-span-2">
+              <div>
                 <strong className="text-[10px] font-semibold text-gray-600">Student's Name:</strong>
                 <p className="text-[11px]">{studentName}</p>
               </div>
-               <div className="col-span-2">
+               <div>
                 <strong className="text-[10px] font-semibold text-gray-600">Parent's Name:</strong>
                 <p className="text-[11px]">{parentName}</p>
               </div>
@@ -151,7 +155,12 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                   <XAxis dataKey="name" tick={{ fontSize: 9 }} />
                   <YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} tick={{ fontSize: 9 }} />
                    <Tooltip cursor={{fill: 'hsl(var(--muted))'}} content={<ChartTooltipContent />} />
-                  <Bar dataKey="percentage" fill="hsl(var(--primary))" radius={4} />
+                  <Bar dataKey="percentage" radius={4}>
+                    {chartData.map((entry, index) => {
+                      const colorKey = `chart-${(index % 5) + 1}` as 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'chart-5';
+                      return <div key={`cell-${index}`} style={{ backgroundColor: `hsl(var(--${colorKey}))` }} />;
+                    })}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </ChartContainer>
