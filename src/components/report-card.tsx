@@ -56,29 +56,44 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
               <AvatarFallback><School className="h-10 w-10 text-gray-600"/></AvatarFallback>
             </Avatar>
             <div>
-              <h1 className="text-3xl font-extrabold text-primary font-headline">{data.schoolName}</h1>
+              <h1 className="text-3xl font-extrabold text-primary font-headline tracking-wide">{data.schoolName}</h1>
               <p className="text-gray-600 text-sm">{data.schoolLocation}</p>
             </div>
           </div>
           <div className="text-right">
-            <h2 className="text-xl font-bold text-accent font-headline">REPORT CARD</h2>
+            <h2 className="text-xl font-bold text-accent font-headline tracking-wide">REPORT CARD</h2>
             <p className="text-base font-semibold">{examType} Examination</p>
           </div>
         </header>
 
         {/* Student Info */}
         <section className="my-3 p-3 border-2 border-gray-200 rounded-lg">
-          <div className="flex items-center gap-4">
-            <Avatar className="h-24 w-24 border-2 border-primary">
+          <div className="flex items-start gap-4">
+            <Avatar className="h-24 w-24 border-2 border-primary shrink-0">
                 <AvatarImage src={studentPhoto} alt="Student Photo" />
                 <AvatarFallback><User className="h-12 w-12 text-gray-500"/></AvatarFallback>
             </Avatar>
             <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs w-full">
-              <div className="flex text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Student's Name:</strong><span className="truncate text-[10px]">{studentName}</span></div>
-              <div className="flex text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Parent's Name:</strong><span className="truncate text-[10px]">{parentName}</span></div>
-              <div className="flex text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Class:</strong><span className="text-[10px]">{className}</span></div>
-              <div className="flex text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Roll No:</strong><span className="text-[10px]">{rollNumber}</span></div>
-              <div className="flex col-span-2 text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Attendance:</strong><span className="text-[10px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</span></div>
+              <div className="col-span-2">
+                <strong className="text-[10px] font-semibold text-gray-600">Student's Name:</strong>
+                <p className="text-[11px]">{studentName}</p>
+              </div>
+               <div className="col-span-2">
+                <strong className="text-[10px] font-semibold text-gray-600">Parent's Name:</strong>
+                <p className="text-[11px]">{parentName}</p>
+              </div>
+              <div>
+                <strong className="text-[10px] font-semibold text-gray-600">Class:</strong>
+                <p className="text-[11px]">{className}</p>
+              </div>
+              <div>
+                <strong className="text-[10px] font-semibold text-gray-600">Roll No:</strong>
+                <p className="text-[11px]">{rollNumber}</p>
+              </div>
+               <div className="col-span-2">
+                <strong className="text-[10px] font-semibold text-gray-600">Attendance:</strong>
+                <p className="text-[11px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</p>
+              </div>
             </div>
           </div>
         </section>
@@ -90,12 +105,12 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
             <TableHeader>
               <TableRow className="bg-gray-100">
                 <TableHead className="w-[150px] text-[10px]">Subject</TableHead>
-                <TableHead className="text-[10px]">Written</TableHead>
-                <TableHead className="text-[10px]">Assignment</TableHead>
-                <TableHead className="text-[10px]">Practical</TableHead>
-                <TableHead className="text-[10px]">Total</TableHead>
-                <TableHead className="text-[10px]">Max Marks</TableHead>
-                <TableHead className="text-[10px]">Grade</TableHead>
+                <TableHead className="text-[10px] text-center">Written</TableHead>
+                <TableHead className="text-[10px] text-center">Assignment</TableHead>
+                <TableHead className="text-[10px] text-center">Practical</TableHead>
+                <TableHead className="text-[10px] text-center">Total</TableHead>
+                <TableHead className="text-[10px] text-center">Max Marks</TableHead>
+                <TableHead className="text-[10px] text-center">Grade</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -105,21 +120,21 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 return (
                 <TableRow key={index}>
                   <TableCell className="font-medium text-[10px] py-1">{subject.subjectName}</TableCell>
-                  <TableCell className="text-[10px] py-1">{subject.writtenMarks ?? '-'}</TableCell>
-                  <TableCell className="text-[10px] py-1">{subject.assignmentMarks ?? '-'}</TableCell>
-                  <TableCell className="text-[10px] py-1">{subject.practicalMarks ?? '-'}</TableCell>
-                  <TableCell className="text-[10px] py-1">{total}</TableCell>
-                  <TableCell className="text-[10px] py-1">{subject.maxMarks}</TableCell>
-                  <TableCell className="font-semibold text-[10px] py-1">{grade}</TableCell>
+                  <TableCell className="text-[10px] py-1 text-center">{subject.writtenMarks ?? '-'}</TableCell>
+                  <TableCell className="text-[10px] py-1 text-center">{subject.assignmentMarks ?? '-'}</TableCell>
+                  <TableCell className="text-[10px] py-1 text-center">{subject.practicalMarks ?? '-'}</TableCell>
+                  <TableCell className="text-[10px] py-1 text-center">{total}</TableCell>
+                  <TableCell className="text-[10px] py-1 text-center">{subject.maxMarks}</TableCell>
+                  <TableCell className="font-semibold text-[10px] py-1 text-center">{grade}</TableCell>
                 </TableRow>
               )})}
             </TableBody>
             <TableFooter>
                 <TableRow className="bg-gray-100 font-bold">
                     <TableCell colSpan={4} className="text-[10px]">Grand Total</TableCell>
-                    <TableCell className="text-[10px]">{grandTotal}</TableCell>
-                    <TableCell className="text-[10px]">{totalMaxMarks}</TableCell>
-                    <TableCell className="text-[10px]">{overallGrade}</TableCell>
+                    <TableCell className="text-[10px] text-center">{grandTotal}</TableCell>
+                    <TableCell className="text-[10px] text-center">{totalMaxMarks}</TableCell>
+                    <TableCell className="text-[10px] text-center">{overallGrade}</TableCell>
                 </TableRow>
             </TableFooter>
           </Table>
@@ -152,7 +167,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
             <div className="flex justify-between items-end text-xs">
                 <div className="text-center">
                     <hr className="border-black w-32 mb-1"/>
-                    <p>Class Teacher Signature</p>
+                    <p className="text-[10px]">Class Teacher Signature</p>
                 </div>
                 <div className="text-center">
                     <p className="font-bold text-xs">{overallPercentage.toFixed(2)}%</p>
@@ -160,7 +175,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 </div>
                 <div className="text-center">
                     <hr className="border-black w-32 mb-1"/>
-                    <p>Principal Signature</p>
+                    <p className="text-[10px]">Principal Signature</p>
                 </div>
             </div>
         </footer>
