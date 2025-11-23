@@ -56,15 +56,15 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
       <div className="report-card-watermark">S.B PUBLIC SCHOOL</div>
       <div className="flex flex-col h-full">
         {/* Header */}
-        <header className="flex flex-col items-center justify-center pb-4 border-b-2 border-gray-400 text-center">
-            <Avatar className="h-20 w-20 mb-2">
+        <header className="flex flex-col items-center justify-center pb-2 border-b-2 border-gray-400 text-center">
+            <Avatar className="h-16 w-16 mb-1">
               <AvatarImage src={schoolLogo || defaultLogo} alt="School Logo" />
-              <AvatarFallback><School className="h-10 w-10 text-gray-600"/></AvatarFallback>
+              <AvatarFallback><School className="h-8 w-8 text-gray-600"/></AvatarFallback>
             </Avatar>
-            <h1 className="text-4xl font-extrabold text-primary font-headline tracking-wider">{data.schoolName}</h1>
-            <p className="text-gray-600 text-base font-medium">{data.schoolLocation}</p>
-            <h2 className="text-2xl font-bold text-accent font-headline tracking-wide mt-1">{examType} Examination</h2>
-            <p className="text-lg font-semibold">Report Card</p>
+            <h1 className="text-3xl font-extrabold text-primary font-headline tracking-wide">{data.schoolName}</h1>
+            <p className="text-gray-600 text-sm font-medium">{data.schoolLocation}</p>
+            <h2 className="text-xl font-bold text-accent font-headline tracking-wide mt-1">{examType} Examination</h2>
+            <p className="text-base font-semibold">Report Card</p>
         </header>
 
         {/* Student Info */}
@@ -190,7 +190,3 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
 });
 
 ReportCard.displayName = 'ReportCard';
-
-    
-
-    
