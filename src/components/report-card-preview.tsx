@@ -35,18 +35,12 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
     toast({ title: "Generating PDF...", description: "Please wait a moment. This may take a few seconds." });
 
     try {
-      // Temporarily apply a class to the report card for PDF generation
-      input.classList.add('pdf-render');
-
       const canvas = await html2canvas(input, {
         scale: 3, // Higher scale for better quality
         useCORS: true,
         logging: false, // Suppress logging in console
       });
       
-      // Remove the class after rendering
-      input.classList.remove('pdf-render');
-
       const imgData = canvas.toDataURL('image/png');
       const pdf = new jsPDF({
         orientation: 'portrait',
@@ -57,20 +51,7 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
       
-      // A4 ratio
-      const a4Ratio = 297 / 210;
-      let imgWidth = pdfWidth;
-      let imgHeight = imgWidth * a4Ratio;
-
-      if (imgHeight > pdfHeight) {
-          imgHeight = pdfHeight;
-          imgWidth = imgHeight / a4Ratio;
-      }
-
-      const x = (pdfWidth - imgWidth) / 2;
-      const y = 0;
-
-      pdf.addImage(imgData, 'PNG', x, y, imgWidth, imgHeight);
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
       pdf.save(`${data.studentName.replace(/ /g, '_')}_report_card.pdf`);
 
     } catch (err) {

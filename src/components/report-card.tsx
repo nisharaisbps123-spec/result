@@ -45,7 +45,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
   } satisfies ChartConfig;
 
   return (
-    <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border border-gray-200" style={{ width: '210mm', height: '297mm', fontFamily: "'PT Sans', sans-serif" }}>
+    <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border border-gray-200" style={{ width: '210mm', height: '297mm', fontFamily: "var(--font-inter)" }}>
       <div className="flex flex-col h-full">
         {/* Header */}
         <header className="flex items-center justify-between pb-4 border-b-2 border-gray-400">
@@ -55,12 +55,12 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
               <AvatarFallback><School className="h-10 w-10 text-gray-600"/></AvatarFallback>
             </Avatar>
             <div>
-              <h1 className="text-4xl font-extrabold text-primary" style={{ fontFamily: "'Playfair Display', serif" }}>{data.schoolName}</h1>
-              <p className="text-gray-600">{data.schoolLocation}</p>
+              <h1 className="text-4xl font-extrabold text-primary font-headline">{data.schoolName}</h1>
+              <p className="text-gray-600 text-base">{data.schoolLocation}</p>
             </div>
           </div>
           <div className="text-right">
-            <h2 className="text-2xl font-bold text-accent" style={{ fontFamily: "'Playfair Display', serif" }}>REPORT CARD</h2>
+            <h2 className="text-2xl font-bold text-accent font-headline">REPORT CARD</h2>
             <p className="text-lg font-semibold">{examType} Examination</p>
           </div>
         </header>
@@ -73,28 +73,28 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 <AvatarFallback><User className="h-14 w-14 text-gray-500"/></AvatarFallback>
             </Avatar>
             <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm w-full">
-              <div className="flex"><strong className="w-28">Student's Name:</strong><span>{studentName}</span></div>
-              <div className="flex"><strong className="w-28">Parent's Name:</strong><span>{parentName}</span></div>
-              <div className="flex"><strong className="w-28">Class:</strong><span>{className}</span></div>
-              <div className="flex"><strong className="w-28">Roll No:</strong><span>{rollNumber}</span></div>
-              <div className="flex col-span-2"><strong className="w-28">Attendance:</strong><span>{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</span></div>
+              <div className="flex text-base"><strong className="w-32 shrink-0">Student's Name:</strong><span className="truncate">{studentName}</span></div>
+              <div className="flex text-base"><strong className="w-32 shrink-0">Parent's Name:</strong><span className="truncate">{parentName}</span></div>
+              <div className="flex text-base"><strong className="w-32 shrink-0">Class:</strong><span>{className}</span></div>
+              <div className="flex text-base"><strong className="w-32 shrink-0">Roll No:</strong><span>{rollNumber}</span></div>
+              <div className="flex col-span-2 text-base"><strong className="w-32 shrink-0">Attendance:</strong><span>{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</span></div>
             </div>
           </div>
         </section>
 
         {/* Marks Table */}
         <section className="flex-grow">
-          <h3 className="text-xl font-bold mb-2 text-primary" style={{ fontFamily: "'Playfair Display', serif" }}>Academic Performance</h3>
+          <h3 className="text-xl font-bold mb-2 text-primary font-headline">Academic Performance</h3>
           <Table>
             <TableHeader>
               <TableRow className="bg-gray-100">
-                <TableHead className="w-[200px]">Subject</TableHead>
-                <TableHead>Written</TableHead>
-                <TableHead>Assignment</TableHead>
-                <TableHead>Practical</TableHead>
-                <TableHead>Total</TableHead>
-                <TableHead>Max Marks</TableHead>
-                <TableHead>Grade</TableHead>
+                <TableHead className="w-[200px] text-base">Subject</TableHead>
+                <TableHead className="text-base">Written</TableHead>
+                <TableHead className="text-base">Assignment</TableHead>
+                <TableHead className="text-base">Practical</TableHead>
+                <TableHead className="text-base">Total</TableHead>
+                <TableHead className="text-base">Max Marks</TableHead>
+                <TableHead className="text-base">Grade</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -103,22 +103,22 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 const grade = getGrade(subject.maxMarks > 0 ? (total / subject.maxMarks) * 100 : 0);
                 return (
                 <TableRow key={index}>
-                  <TableCell className="font-medium">{subject.subjectName}</TableCell>
-                  <TableCell>{subject.writtenMarks ?? '-'}</TableCell>
-                  <TableCell>{subject.assignmentMarks ?? '-'}</TableCell>
-                  <TableCell>{subject.practicalMarks ?? '-'}</TableCell>
-                  <TableCell>{total}</TableCell>
-                  <TableCell>{subject.maxMarks}</TableCell>
-                  <TableCell className="font-semibold">{grade}</TableCell>
+                  <TableCell className="font-medium text-base">{subject.subjectName}</TableCell>
+                  <TableCell className="text-base">{subject.writtenMarks ?? '-'}</TableCell>
+                  <TableCell className="text-base">{subject.assignmentMarks ?? '-'}</TableCell>
+                  <TableCell className="text-base">{subject.practicalMarks ?? '-'}</TableCell>
+                  <TableCell className="text-base">{total}</TableCell>
+                  <TableCell className="text-base">{subject.maxMarks}</TableCell>
+                  <TableCell className="font-semibold text-base">{grade}</TableCell>
                 </TableRow>
               )})}
             </TableBody>
             <TableFooter>
                 <TableRow className="bg-gray-100 font-bold">
-                    <TableCell colSpan={4}>Grand Total</TableCell>
-                    <TableCell>{grandTotal}</TableCell>
-                    <TableCell>{totalMaxMarks}</TableCell>
-                    <TableCell>{overallGrade}</TableCell>
+                    <TableCell colSpan={4} className="text-base">Grand Total</TableCell>
+                    <TableCell className="text-base">{grandTotal}</TableCell>
+                    <TableCell className="text-base">{totalMaxMarks}</TableCell>
+                    <TableCell className="text-base">{overallGrade}</TableCell>
                 </TableRow>
             </TableFooter>
           </Table>
@@ -127,13 +127,13 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
         {/* Graph and Remarks */}
         <section className="grid grid-cols-2 gap-6 mt-4">
           <div className="h-48">
-             <h3 className="text-lg font-bold mb-2 text-primary" style={{ fontFamily: "'Playfair Display', serif" }}>Performance Graph</h3>
+             <h3 className="text-lg font-bold mb-2 text-primary font-headline">Performance Graph</h3>
             <ChartContainer config={chartConfig} className="w-full h-full">
               <ResponsiveContainer>
                 <BarChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-                  <YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} tick={{ fontSize: 10 }} />
+                  <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+                  <YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} tick={{ fontSize: 11 }} />
                    <Tooltip cursor={{fill: 'hsl(var(--muted))'}} content={<ChartTooltipContent />} />
                   <Bar dataKey="percentage" fill="hsl(var(--primary))" radius={4} />
                 </BarChart>
@@ -141,8 +141,8 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
             </ChartContainer>
           </div>
           <div>
-            <h3 className="text-lg font-bold mb-2 text-primary" style={{ fontFamily: "'Playfair Display', serif" }}>Teacher's Remarks</h3>
-            <div className="border p-2 rounded-md text-sm h-40 overflow-auto">{remarks || 'N/A'}</div>
+            <h3 className="text-lg font-bold mb-2 text-primary font-headline">Teacher's Remarks</h3>
+            <div className="border p-2 rounded-md text-sm h-40 overflow-auto leading-relaxed">{remarks || 'N/A'}</div>
           </div>
         </section>
         
