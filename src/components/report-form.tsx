@@ -21,9 +21,9 @@ import { useToast } from "@/hooks/use-toast";
 
 const initialSubject: Omit<Subject, 'id'> = {
   subjectName: '',
-  writtenMarks: undefined,
-  assignmentMarks: undefined,
-  practicalMarks: undefined,
+  writtenMarks: '' as any,
+  assignmentMarks: '' as any,
+  practicalMarks: '' as any,
   maxMarks: 100,
 };
 
@@ -297,9 +297,9 @@ export function ReportForm() {
                 <div key={field.id} className="p-4 border rounded-lg space-y-4 relative">
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                     <FormField control={form.control} name={`subjects.${index}.subjectName`} render={({ field }) => (<FormItem className="col-span-2 md:col-span-1"><FormLabel>Subject</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name={`subjects.${index}.writtenMarks`} render={({ field }) => (<FormItem><FormLabel>Written</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name={`subjects.${index}.assignmentMarks`} render={({ field }) => (<FormItem><FormLabel>Assignment</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name={`subjects.${index}.practicalMarks`} render={({ field }) => (<FormItem><FormLabel>Practical</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name={`subjects.${index}.writtenMarks`} render={({ field }) => (<FormItem><FormLabel>Written</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name={`subjects.${index}.assignmentMarks`} render={({ field }) => (<FormItem><FormLabel>Assignment</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name={`subjects.${index}.practicalMarks`} render={({ field }) => (<FormItem><FormLabel>Practical</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.valueAsNumber || undefined)} /></FormControl><FormMessage /></FormItem>)} />
                     <FormField control={form.control} name={`subjects.${index}.maxMarks`} render={({ field }) => (<FormItem><FormLabel>Max Marks</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber || 0)} /></FormControl><FormMessage /></FormItem>)} />
                   </div>
                   <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive hover:bg-destructive/10" onClick={() => remove(index)}><Trash2 className="h-4 w-4" /></Button>
@@ -354,3 +354,5 @@ export function ReportForm() {
     </>
   );
 }
+
+    

@@ -3,9 +3,9 @@ import { z } from "zod";
 export const subjectSchema = z.object({
   id: z.string(),
   subjectName: z.string().min(1, "Subject name is required."),
-  writtenMarks: z.coerce.number().min(0, "Marks must be positive.").optional().or(z.literal(undefined)),
-  assignmentMarks: z.coerce.number().min(0, "Marks must be positive.").optional().or(z.literal(undefined)),
-  practicalMarks: z.coerce.number().min(0, "Marks must be positive.").optional().or(z.literal(undefined)),
+  writtenMarks: z.coerce.number().min(0, "Marks must be positive.").optional().or(z.literal('')),
+  assignmentMarks: z.coerce.number().min(0, "Marks must be positive.").optional().or(z.literal('')),
+  practicalMarks: z.coerce.number().min(0, "Marks must be positive.").optional().or(z.literal('')),
   maxMarks: z.coerce.number().min(1, "Max marks must be at least 1."),
 });
 
@@ -30,3 +30,5 @@ export const reportCardSchema = z.object({
 
 export type ReportCardData = z.infer<typeof reportCardSchema>;
 export type Subject = z.infer<typeof subjectSchema>;
+
+    
