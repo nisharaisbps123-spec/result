@@ -68,6 +68,12 @@
   }
 }
 
+.pdf-render {
+  box-shadow: none !important;
+  border: none !important;
+  transform: scale(1) !important;
+}
+
 @media print {
   body * {
     visibility: hidden;

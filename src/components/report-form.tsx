@@ -21,9 +21,9 @@ import { useToast } from "@/hooks/use-toast";
 
 const initialSubject: Omit<Subject, 'id'> = {
   subjectName: '',
-  writtenMarks: 0,
-  assignmentMarks: 0,
-  practicalMarks: 0,
+  writtenMarks: undefined,
+  assignmentMarks: undefined,
+  practicalMarks: undefined,
   maxMarks: 100,
 };
 
@@ -225,8 +225,8 @@ export function ReportForm() {
                 <div>
                   <h3 className="font-medium mb-2">Attendance</h3>
                   <div className="grid grid-cols-2 gap-4">
-                    <FormField control={form.control} name="totalWorkingDays" render={({ field }) => (<FormItem><FormLabel>Total Days</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="presentDays" render={({ field }) => (<FormItem><FormLabel>Present Days</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="totalWorkingDays" render={({ field }) => (<FormItem><FormLabel>Total Days</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="presentDays" render={({ field }) => (<FormItem><FormLabel>Present Days</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber)}/></FormControl><FormMessage /></FormItem>)} />
                   </div>
                   {attendancePercentage > 0 && 
                     <div className="mt-2 text-sm text-muted-foreground">
@@ -269,10 +269,10 @@ export function ReportForm() {
                 <div key={field.id} className="p-4 border rounded-lg space-y-4 relative">
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                     <FormField control={form.control} name={`subjects.${index}.subjectName`} render={({ field }) => (<FormItem className="col-span-2 md:col-span-1"><FormLabel>Subject</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name={`subjects.${index}.writtenMarks`} render={({ field }) => (<FormItem><FormLabel>Written</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name={`subjects.${index}.assignmentMarks`} render={({ field }) => (<FormItem><FormLabel>Assignment</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name={`subjects.${index}.practicalMarks`} render={({ field }) => (<FormItem><FormLabel>Practical</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name={`subjects.${index}.maxMarks`} render={({ field }) => (<FormItem><FormLabel>Max Marks</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name={`subjects.${index}.writtenMarks`} render={({ field }) => (<FormItem><FormLabel>Written</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name={`subjects.${index}.assignmentMarks`} render={({ field }) => (<FormItem><FormLabel>Assignment</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name={`subjects.${index}.practicalMarks`} render={({ field }) => (<FormItem><FormLabel>Practical</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name={`subjects.${index}.maxMarks`} render={({ field }) => (<FormItem><FormLabel>Max Marks</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(e.target.valueAsNumber)} /></FormControl><FormMessage /></FormItem>)} />
                   </div>
                   <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive hover:bg-destructive/10" onClick={() => remove(index)}><Trash2 className="h-4 w-4" /></Button>
                 </div>

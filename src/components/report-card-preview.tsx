@@ -25,19 +25,28 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
     window.print();
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     const input = reportCardRef.current;
     if (!input) {
       toast({ variant: "destructive", title: "Error", description: "Could not find report card element." });
       return;
     }
     
-    toast({ title: "Generating PDF...", description: "Please wait a moment." });
+    toast({ title: "Generating PDF...", description: "Please wait a moment. This may take a few seconds." });
 
-    html2canvas(input, {
-      scale: 3, // Higher scale for better quality
-      useCORS: true, 
-    }).then(canvas => {
+    try {
+      // Temporarily apply a class to the report card for PDF generation
+      input.classList.add('pdf-render');
+
+      const canvas = await html2canvas(input, {
+        scale: 3, // Higher scale for better quality
+        useCORS: true,
+        logging: false, // Suppress logging in console
+      });
+      
+      // Remove the class after rendering
+      input.classList.remove('pdf-render');
+
       const imgData = canvas.toDataURL('image/png');
       const pdf = new jsPDF({
         orientation: 'portrait',
@@ -47,16 +56,15 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
 
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
-      const canvasWidth = canvas.width;
-      const canvasHeight = canvas.height;
-      const ratio = canvasWidth / canvasHeight;
-
+      
+      // A4 ratio
+      const a4Ratio = 297 / 210;
       let imgWidth = pdfWidth;
-      let imgHeight = imgWidth / ratio;
+      let imgHeight = imgWidth * a4Ratio;
 
       if (imgHeight > pdfHeight) {
-        imgHeight = pdfHeight;
-        imgWidth = imgHeight * ratio;
+          imgHeight = pdfHeight;
+          imgWidth = imgHeight / a4Ratio;
       }
 
       const x = (pdfWidth - imgWidth) / 2;
@@ -64,10 +72,11 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
 
       pdf.addImage(imgData, 'PNG', x, y, imgWidth, imgHeight);
       pdf.save(`${data.studentName.replace(/ /g, '_')}_report_card.pdf`);
-    }).catch(err => {
+
+    } catch (err) {
         toast({ variant: "destructive", title: "PDF Generation Failed", description: "An error occurred while creating the PDF." });
         console.error("PDF generation error:", err);
-    });
+    }
   };
 
   return (
@@ -84,7 +93,7 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
             <ReportCard ref={reportCardRef} data={data} />
           </div>
         </div>
-        <DialogFooter className="mt-4">
+        <DialogFooter className="mt-4 sm:justify-end">
           <Button variant="outline" onClick={handlePrint}><Printer className="mr-2 h-4 w-4"/> Print</Button>
           <Button onClick={handleDownloadPdf}><Download className="mr-2 h-4 w-4"/> Download PDF</Button>
         </DialogFooter>
