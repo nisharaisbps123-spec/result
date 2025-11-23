@@ -41,7 +41,16 @@ export function ReportForm() {
     defaultValues: {
       schoolName: 'S.B PUBLIC SCHOOL',
       schoolLocation: 'Bhawanipur, Jairampur',
+      schoolLogo: null,
+      studentName: '',
+      parentName: '',
+      className: '',
+      rollNumber: '',
       examType: 'Annual',
+      studentPhoto: null,
+      totalWorkingDays: 0,
+      presentDays: 0,
+      remarks: '',
       subjects: [{ ...initialSubject, id: crypto.randomUUID() }],
     },
   });
