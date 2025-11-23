@@ -56,21 +56,15 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
       <div className="report-card-watermark">S.B PUBLIC SCHOOL</div>
       <div className="flex flex-col h-full">
         {/* Header */}
-        <header className="flex items-center justify-between pb-4 border-b-2 border-gray-400">
-          <div className="flex items-center gap-4">
-            <Avatar className="h-20 w-20">
+        <header className="flex flex-col items-center justify-center pb-4 border-b-2 border-gray-400 text-center">
+            <Avatar className="h-20 w-20 mb-2">
               <AvatarImage src={schoolLogo || defaultLogo} alt="School Logo" />
               <AvatarFallback><School className="h-10 w-10 text-gray-600"/></AvatarFallback>
             </Avatar>
-            <div>
-              <h1 className="text-3xl font-extrabold text-primary font-headline tracking-wide">{data.schoolName}</h1>
-              <p className="text-gray-600 text-sm">{data.schoolLocation}</p>
-            </div>
-          </div>
-          <div className="text-right">
-            <h2 className="text-xl font-bold text-accent font-headline tracking-wide">{examType} Examination</h2>
-            <p className="text-base font-semibold">Report Card</p>
-          </div>
+            <h1 className="text-4xl font-extrabold text-primary font-headline tracking-wider">{data.schoolName}</h1>
+            <p className="text-gray-600 text-base font-medium">{data.schoolLocation}</p>
+            <h2 className="text-2xl font-bold text-accent font-headline tracking-wide mt-1">{examType} Examination</h2>
+            <p className="text-lg font-semibold">Report Card</p>
         </header>
 
         {/* Student Info */}
@@ -81,11 +75,11 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 <AvatarFallback><User className="h-12 w-12 text-gray-500"/></AvatarFallback>
             </Avatar>
             <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs w-full">
-              <div>
+              <div className="col-span-2">
                 <strong className="text-[10px] font-semibold text-gray-600">Student's Name:</strong>
                 <p className="text-[11px] font-medium tracking-wide">{studentName}</p>
               </div>
-               <div>
+               <div className="col-span-2">
                 <strong className="text-[10px] font-semibold text-gray-600">Parent's Name:</strong>
                 <p className="text-[11px] tracking-wide">{parentName}</p>
               </div>
@@ -196,5 +190,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
 });
 
 ReportCard.displayName = 'ReportCard';
+
+    
 
     
