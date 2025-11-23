@@ -7,7 +7,7 @@ import { type ReportCardData } from '@/lib/types';
 import { getGrade } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableFooter } from "@/components/ui/table";
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { User, School } from 'lucide-react';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
@@ -41,12 +41,15 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
     percentage: {
       label: "Percentage",
     },
-    Maths: { color: "hsl(var(--chart-1))" },
-    Science: { color: "hsl(var(--chart-2))" },
-    English: { color: "hsl(var(--chart-3))" },
-    History: { color: "hsl(var(--chart-4))" },
-    Geography: { color: "hsl(var(--chart-5))" },
   } satisfies ChartConfig;
+
+  const chartColors = [
+    'hsl(var(--chart-1))', // Orange
+    'hsl(var(--chart-2))', // Green
+    'hsl(var(--chart-3))', // Red
+    'hsl(var(--chart-4))', // Lighter Orange
+    'hsl(var(--chart-5))', // Lighter Red
+  ];
 
   return (
     <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border border-gray-200 relative" style={{ width: '210mm', height: '297mm', fontFamily: "'Inter', sans-serif" }}>
@@ -65,8 +68,8 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
             </div>
           </div>
           <div className="text-right">
-            <h2 className="text-xl font-bold text-accent font-headline tracking-wide" style={{ letterSpacing: '0.1em' }}>REPORT CARD</h2>
-            <p className="text-base font-semibold">{examType} Examination</p>
+            <h2 className="text-xl font-bold text-accent font-headline tracking-wide">{examType} Examination</h2>
+            <p className="text-base font-semibold">Report Card</p>
           </div>
         </header>
 
@@ -80,11 +83,11 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
             <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs w-full">
               <div>
                 <strong className="text-[10px] font-semibold text-gray-600">Student's Name:</strong>
-                <p className="text-[11px]">{studentName}</p>
+                <p className="text-[11px] font-medium tracking-wide">{studentName}</p>
               </div>
                <div>
                 <strong className="text-[10px] font-semibold text-gray-600">Parent's Name:</strong>
-                <p className="text-[11px]">{parentName}</p>
+                <p className="text-[11px] tracking-wide">{parentName}</p>
               </div>
               <div>
                 <strong className="text-[10px] font-semibold text-gray-600">Class:</strong>
@@ -156,10 +159,9 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                   <YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} tick={{ fontSize: 9 }} />
                    <Tooltip cursor={{fill: 'hsl(var(--muted))'}} content={<ChartTooltipContent />} />
                   <Bar dataKey="percentage" radius={4}>
-                    {chartData.map((entry, index) => {
-                      const colorKey = `chart-${(index % 5) + 1}` as 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'chart-5';
-                      return <div key={`cell-${index}`} style={{ backgroundColor: `hsl(var(--${colorKey}))` }} />;
-                    })}
+                    {chartData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={chartColors[index % chartColors.length]} />
+                    ))}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
@@ -167,7 +169,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
           </div>
           <div>
             <h3 className="text-sm font-bold mb-1 text-primary font-headline">Teacher's Remarks</h3>
-            <div className="border p-2 rounded-md text-[10px] h-36 overflow-auto leading-relaxed" style={{lineHeight: '1.4'}}>{remarks || 'N/A'}</div>
+            <div className="border p-2 rounded-md text-[10px] h-36 overflow-auto" style={{lineHeight: '1.4'}}>{remarks || 'N/A'}</div>
           </div>
         </section>
         
