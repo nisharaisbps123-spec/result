@@ -45,6 +45,7 @@ export function ReportForm() {
       schoolLogo: null,
       studentName: '',
       parentName: '',
+      dateOfBirth: '',
       className: '',
       rollNumber: '',
       rank: '',
@@ -223,6 +224,7 @@ export function ReportForm() {
                    </div>
                     <div className="grid grid-cols-2 gap-4">
                         <FormField control={form.control} name="rank" render={({ field }) => (<FormItem><FormLabel>Rank</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="dateOfBirth" render={({ field }) => (<FormItem><FormLabel>Date of Birth</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </div>
                 </div>
                 <FormField

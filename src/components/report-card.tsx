@@ -18,7 +18,7 @@ interface ReportCardProps {
 
 export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data }, ref) => {
   const { schoolLogo, studentPhoto, ...restData } = data;
-  const { studentName, parentName, className, rollNumber, examType, totalWorkingDays, presentDays, subjects, remarks, schoolPhone, rank } = restData;
+  const { studentName, parentName, className, rollNumber, examType, totalWorkingDays, presentDays, subjects, remarks, schoolPhone, rank, dateOfBirth } = restData;
 
   const defaultLogo = PlaceHolderImages.find(img => img.id === 'school-logo')?.imageUrl;
   
@@ -51,8 +51,10 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
     'hsl(var(--chart-5))', // Lighter Red
   ];
 
+  const formattedDob = dateOfBirth ? new Date(dateOfBirth).toLocaleDateString('en-GB') : 'N/A';
+
   return (
-    <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border-2 border-red-500 relative" style={{ width: '210mm', height: '297mm', fontFamily: "'Inter', sans-serif" }}>
+    <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border-4 border-red-500 relative" style={{ width: '210mm', height: '297mm', fontFamily: "'Inter', sans-serif" }}>
       <div className="report-card-watermark">S.B PUBLIC SCHOOL</div>
       <div className="flex flex-col h-full">
         {/* Header */}
@@ -93,10 +95,14 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 <p className="text-[11px]">{rollNumber}</p>
               </div>
               <div>
+                <strong className="text-[10px] font-semibold text-gray-600">D.O.B:</strong>
+                <p className="text-[11px]">{formattedDob}</p>
+              </div>
+              <div>
                 <strong className="text-[10px] font-semibold text-gray-600">Rank:</strong>
                 <p className="text-[11px]">{rank || 'N/A'}</p>
               </div>
-              <div>
+              <div className="col-span-2">
                 <strong className="text-[10px] font-semibold text-gray-600">Attendance:</strong>
                 <p className="text-[11px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</p>
               </div>
