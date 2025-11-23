@@ -74,6 +74,10 @@
   transform: scale(1) !important;
 }
 
+.report-card-watermark {
+  display: none;
+}
+
 @media print {
   body * {
     visibility: hidden;
@@ -92,6 +96,20 @@
     border: none;
     box-shadow: none;
     transform: scale(1);
+  }
+  .report-card-watermark {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 6rem;
+    font-weight: 800;
+    color: rgba(0, 0, 0, 0.04);
+    z-index: 10;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
   }
   @page {
     size: A4;
