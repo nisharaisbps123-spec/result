@@ -18,7 +18,7 @@ interface ReportCardProps {
 
 export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data }, ref) => {
   const { schoolLogo, studentPhoto, ...restData } = data;
-  const { studentName, parentName, className, rollNumber, examType, totalWorkingDays, presentDays, subjects, remarks } = restData;
+  const { studentName, parentName, className, rollNumber, examType, totalWorkingDays, presentDays, subjects, remarks, schoolPhone, rank } = restData;
 
   const defaultLogo = PlaceHolderImages.find(img => img.id === 'school-logo')?.imageUrl;
   
@@ -52,7 +52,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
   ];
 
   return (
-    <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border border-gray-200 relative" style={{ width: '210mm', height: '297mm', fontFamily: "'Inter', sans-serif" }}>
+    <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border-2 border-red-500 relative" style={{ width: '210mm', height: '297mm', fontFamily: "'Inter', sans-serif" }}>
       <div className="report-card-watermark">S.B PUBLIC SCHOOL</div>
       <div className="flex flex-col h-full">
         {/* Header */}
@@ -63,6 +63,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
             </Avatar>
             <h1 className="text-3xl font-extrabold text-primary font-headline tracking-wide">{data.schoolName}</h1>
             <p className="text-gray-600 text-sm font-medium">{data.schoolLocation}</p>
+            <p className="text-gray-600 text-xs font-medium">{data.schoolPhone}</p>
             <h2 className="text-xl font-bold text-accent font-headline tracking-wide mt-1">{examType} Examination</h2>
             <p className="text-base font-semibold">Report Card</p>
         </header>
@@ -91,7 +92,11 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 <strong className="text-[10px] font-semibold text-gray-600">Roll No:</strong>
                 <p className="text-[11px]">{rollNumber}</p>
               </div>
-               <div className="col-span-2">
+              <div>
+                <strong className="text-[10px] font-semibold text-gray-600">Rank:</strong>
+                <p className="text-[11px]">{rank || 'N/A'}</p>
+              </div>
+              <div>
                 <strong className="text-[10px] font-semibold text-gray-600">Attendance:</strong>
                 <p className="text-[11px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</p>
               </div>
@@ -174,7 +179,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                     <hr className="border-black w-32 mb-1"/>
                     <p className="text-[10px]">Class Teacher Signature</p>
                 </div>
-                <div className="text-center">
+                <div className="text-center p-2 rounded-md bg-yellow-100 border border-yellow-300">
                     <p className="font-bold text-xs">{overallPercentage.toFixed(2)}%</p>
                     <p className="font-bold text-sm">Grade: {overallGrade}</p>
                 </div>
