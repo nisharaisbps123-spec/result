@@ -95,16 +95,24 @@ export function ReportForm() {
   const handleStudentPhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setStudentPhotoPreview(URL.createObjectURL(file));
-      form.setValue('studentPhoto', file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setStudentPhotoPreview(reader.result as string);
+        form.setValue('studentPhoto', reader.result as string);
+      };
+      reader.readAsDataURL(file);
     }
   };
 
   const handleSchoolLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setSchoolLogoPreview(URL.createObjectURL(file));
-      form.setValue('schoolLogo', file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setSchoolLogoPreview(reader.result as string);
+        form.setValue('schoolLogo', reader.result as string);
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -326,5 +334,3 @@ export function ReportForm() {
     </>
   );
 }
-
-    
