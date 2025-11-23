@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useRef } from 'react';
-import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogClose, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { ReportCard } from '@/components/report-card';
 import { type ReportCardData } from '@/lib/types';
@@ -72,6 +72,7 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="w-screen h-screen max-w-full max-h-full p-0 m-0 flex flex-col bg-muted/50">
+        <DialogTitle className="sr-only">Report Card Preview</DialogTitle>
         <header className="bg-background/80 backdrop-blur-sm p-2 pr-4 border-b sticky top-0 z-50 flex items-center justify-end gap-2">
             <Button variant="outline" onClick={handlePrint}><Printer className="mr-2 h-4 w-4"/> Print</Button>
             <Button onClick={handleDownloadPdf}><Download className="mr-2 h-4 w-4"/> Download PDF</Button>
