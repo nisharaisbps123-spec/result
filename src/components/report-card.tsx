@@ -77,27 +77,40 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 <AvatarImage src={studentPhoto} alt="Student Photo" />
                 <AvatarFallback className="rounded-md"><User className="h-12 w-12 text-gray-500"/></AvatarFallback>
             </Avatar>
-            <div className="grid grid-cols-[max-content,1fr] gap-x-4 gap-y-1 text-xs w-full items-center">
-              <strong className="text-[10px] font-semibold text-gray-600 text-right">Student's Name:</strong>
-              <p className="text-[11px] font-medium tracking-wide">{studentName}</p>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1 text-xs w-full">
+              <div className="md:col-span-3 grid grid-cols-[max-content,1fr] items-center">
+                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Student's Name:</strong>
+                <p className="text-[11px] font-medium tracking-wide">{studentName}</p>
+              </div>
+              <div className="md:col-span-3 grid grid-cols-[max-content,1fr] items-center">
+                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Parent's Name:</strong>
+                <p className="text-[11px] tracking-wide">{parentName}</p>
+              </div>
               
-              <strong className="text-[10px] font-semibold text-gray-600 text-right">Parent's Name:</strong>
-              <p className="text-[11px] tracking-wide">{parentName}</p>
+              <div className="grid grid-cols-[max-content,1fr] items-center">
+                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Class:</strong>
+                <p className="text-[11px]">{className}</p>
+              </div>
               
-              <strong className="text-[10px] font-semibold text-gray-600 text-right">Class:</strong>
-              <p className="text-[11px]">{className}</p>
+              <div className="grid grid-cols-[max-content,1fr] items-center">
+                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Roll No:</strong>
+                <p className="text-[11px]">{rollNumber}</p>
+              </div>
+
+              <div className="grid grid-cols-[max-content,1fr] items-center">
+                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">D.O.B:</strong>
+                <p className="text-[11px]">{formattedDob}</p>
+              </div>
+
+              <div className="grid grid-cols-[max-content,1fr] items-center">
+                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Rank:</strong>
+                <p className="text-[11px]">{rank || 'N/A'}</p>
+              </div>
               
-              <strong className="text-[10px] font-semibold text-gray-600 text-right">Roll No:</strong>
-              <p className="text-[11px]">{rollNumber}</p>
-              
-              <strong className="text-[10px] font-semibold text-gray-600 text-right">D.O.B:</strong>
-              <p className="text-[11px]">{formattedDob}</p>
-              
-              <strong className="text-[10px] font-semibold text-gray-600 text-right">Rank:</strong>
-              <p className="text-[11px]">{rank || 'N/A'}</p>
-              
-              <strong className="text-[10px] font-semibold text-gray-600 text-right">Attendance:</strong>
-              <p className="text-[11px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</p>
+              <div className="md:col-span-3 grid grid-cols-[max-content,1fr] items-center">
+                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Attendance:</strong>
+                <p className="text-[11px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</p>
+              </div>
             </div>
           </div>
         </section>
