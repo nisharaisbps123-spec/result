@@ -2,11 +2,11 @@
 "use client";
 
 import React, { useRef } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { ReportCard } from '@/components/report-card';
 import { type ReportCardData } from '@/lib/types';
-import { Download, Printer } from 'lucide-react';
+import { Download, Printer, X } from 'lucide-react';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { useToast } from "@/hooks/use-toast";
@@ -36,7 +36,7 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
 
     try {
       const canvas = await html2canvas(input, {
-        scale: 2, // Increase scale for better quality
+        scale: window.devicePixelRatio * 2, // Use device pixel ratio for better quality
         useCORS: true,
         logging: false,
       });
@@ -53,7 +53,7 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
       
-      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
       pdf.save(`${data.studentName.replace(/ /g, '_')}_report_card.pdf`);
 
     } catch (err) {
@@ -64,25 +64,20 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl h-[95vh] flex flex-col">
-        <DialogHeader>
-          <DialogTitle>Report Card Preview</DialogTitle>
-          <DialogDescription>
-            This is a preview of the generated report card for {data.studentName}. You can download or print it.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="flex-grow overflow-auto bg-muted/30 p-4 rounded-md">
-          <div className="mx-auto" style={{ width: '210mm', transform: 'scale(0.9)', transformOrigin: 'top center' }}>
+      <DialogContent className="w-screen h-screen max-w-full max-h-full p-0 m-0 flex flex-col bg-muted/50">
+        <header className="bg-background/80 backdrop-blur-sm p-2 pr-4 border-b sticky top-0 z-50 flex items-center justify-end gap-2">
+            <Button variant="outline" onClick={handlePrint}><Printer className="mr-2 h-4 w-4"/> Print</Button>
+            <Button onClick={handleDownloadPdf}><Download className="mr-2 h-4 w-4"/> Download PDF</Button>
+            <Dialog.Close asChild>
+                <Button variant="ghost" size="icon" onClick={() => onOpenChange(false)}><X/></Button>
+            </Dialog.Close>
+        </header>
+        <div className="flex-grow overflow-auto p-4 md:p-8">
+          <div className="mx-auto" style={{ width: '210mm' }}>
             <ReportCard ref={reportCardRef} data={data} />
           </div>
         </div>
-        <DialogFooter className="mt-4 sm:justify-end">
-          <Button variant="outline" onClick={handlePrint}><Printer className="mr-2 h-4 w-4"/> Print</Button>
-          <Button onClick={handleDownloadPdf}><Download className="mr-2 h-4 w-4"/> Download PDF</Button>
-        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
 }
-
-    
