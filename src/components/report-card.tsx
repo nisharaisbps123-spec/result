@@ -54,7 +54,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
   const formattedDob = dateOfBirth ? new Date(dateOfBirth).toLocaleDateString('en-GB') : 'N/A';
 
   return (
-    <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border-4 border-red-500 relative" style={{ width: '210mm', height: '297mm', fontFamily: "'Inter', sans-serif" }}>
+    <div ref={ref} id="report-card-printable" className="bg-white text-black font-body p-8 shadow-lg border-4 border-black relative" style={{ width: '210mm', height: '297mm', fontFamily: "'Inter', sans-serif" }}>
       <div className="report-card-watermark">S.B PUBLIC SCHOOL</div>
       <div className="flex flex-col h-full">
         {/* Header */}
@@ -199,6 +199,8 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
 ReportCard.displayName = 'ReportCard';
 
     
+    
+
     
 
     
