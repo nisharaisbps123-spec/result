@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useRef } from 'react';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { ReportCard } from '@/components/report-card';
 import { type ReportCardData } from '@/lib/types';
@@ -35,15 +35,22 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
     toast({ title: "Generating PDF...", description: "Please wait a moment. This may take a few seconds." });
 
     try {
-      const canvas = await html2canvas(input, {
-        scale: window.devicePixelRatio * 2, // Use device pixel ratio for better quality
+       const canvas = await html2canvas(input, {
+        scale: Math.max(window.devicePixelRatio, 2),
         useCORS: true,
         logging: false,
+        onclone: (document) => {
+          const reportCard = document.getElementById('report-card-printable');
+          if(reportCard) {
+            reportCard.style.transform = 'scale(1)';
+            reportCard.style.boxShadow = 'none';
+            reportCard.style.border = 'none';
+          }
+        }
       });
       
       const imgData = canvas.toDataURL('image/png');
       
-      // A4 paper size in mm: 210 x 297
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -68,9 +75,9 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
         <header className="bg-background/80 backdrop-blur-sm p-2 pr-4 border-b sticky top-0 z-50 flex items-center justify-end gap-2">
             <Button variant="outline" onClick={handlePrint}><Printer className="mr-2 h-4 w-4"/> Print</Button>
             <Button onClick={handleDownloadPdf}><Download className="mr-2 h-4 w-4"/> Download PDF</Button>
-            <Dialog.Close asChild>
+            <DialogClose asChild>
                 <Button variant="ghost" size="icon" onClick={() => onOpenChange(false)}><X/></Button>
-            </Dialog.Close>
+            </DialogClose>
         </header>
         <div className="flex-grow overflow-auto p-4 md:p-8">
           <div className="mx-auto" style={{ width: '210mm' }}>
