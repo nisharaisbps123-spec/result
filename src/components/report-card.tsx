@@ -73,9 +73,9 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
         {/* Student Info */}
         <section className="my-3 p-3 border-2 border-gray-200 rounded-lg">
           <div className="flex items-start gap-4">
-            <Avatar className="h-24 w-24 border-2 border-primary shrink-0">
+            <Avatar className="h-24 w-24 border-2 border-primary shrink-0 rounded-md">
                 <AvatarImage src={studentPhoto} alt="Student Photo" />
-                <AvatarFallback><User className="h-12 w-12 text-gray-500"/></AvatarFallback>
+                <AvatarFallback className="rounded-md"><User className="h-12 w-12 text-gray-500"/></AvatarFallback>
             </Avatar>
             <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs w-full">
               <div className="col-span-2">
@@ -201,3 +201,5 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
 });
 
 ReportCard.displayName = 'ReportCard';
+
+    
