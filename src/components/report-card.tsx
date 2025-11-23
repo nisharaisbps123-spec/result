@@ -56,7 +56,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
               <AvatarFallback><School className="h-10 w-10 text-gray-600"/></AvatarFallback>
             </Avatar>
             <div>
-              <h1 className="text-3xl font-extrabold text-primary font-headline tracking-widest">{data.schoolName}</h1>
+              <h1 className="text-3xl font-extrabold text-primary font-headline">{data.schoolName}</h1>
               <p className="text-gray-600 text-sm">{data.schoolLocation}</p>
             </div>
           </div>
@@ -170,3 +170,5 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
 });
 
 ReportCard.displayName = 'ReportCard';
+
+    

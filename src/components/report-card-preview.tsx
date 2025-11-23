@@ -35,17 +35,15 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
     toast({ title: "Generating PDF...", description: "Please wait a moment. This may take a few seconds." });
 
     try {
-      // A4 dimensions in pixels at 96 DPI are roughly 794x1123
-      const a4Width = 794;
-      const scale = a4Width / input.offsetWidth;
-
       const canvas = await html2canvas(input, {
-        scale: scale,
+        scale: 2, // Increase scale for better quality
         useCORS: true,
-        logging: false, // Suppress logging in console
+        logging: false,
       });
       
       const imgData = canvas.toDataURL('image/png');
+      
+      // A4 paper size in mm: 210 x 297
       const pdf = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -86,3 +84,5 @@ export function ReportCardPreview({ isOpen, onOpenChange, data }: ReportCardPrev
     </Dialog>
   );
 }
+
+    
