@@ -77,41 +77,32 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 <AvatarImage src={studentPhoto} alt="Student Photo" />
                 <AvatarFallback className="rounded-md"><User className="h-12 w-12 text-gray-500"/></AvatarFallback>
             </Avatar>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-1 text-xs w-full">
-              <div className="md:col-span-3 grid grid-cols-[max-content,1fr] items-center">
-                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Student's Name:</strong>
-                <p className="text-[11px] font-medium tracking-wide">{studentName}</p>
-              </div>
-              <div className="md:col-span-3 grid grid-cols-[max-content,1fr] items-center">
-                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Parent's Name:</strong>
-                <p className="text-[11px] tracking-wide">{parentName}</p>
-              </div>
-              
-              <div className="grid grid-cols-[max-content,1fr] items-center">
-                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Class:</strong>
-                <p className="text-[11px]">{className}</p>
-              </div>
-              
-              <div className="grid grid-cols-[max-content,1fr] items-center">
-                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Roll No:</strong>
-                <p className="text-[11px]">{rollNumber}</p>
-              </div>
-
-              <div className="grid grid-cols-[max-content,1fr] items-center">
-                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">D.O.B:</strong>
-                <p className="text-[11px]">{formattedDob}</p>
-              </div>
-
-              <div className="grid grid-cols-[max-content,1fr] items-center">
-                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Rank:</strong>
-                <p className="text-[11px]">{rank || 'N/A'}</p>
-              </div>
-              
-              <div className="md:col-span-3 grid grid-cols-[max-content,1fr] items-center">
-                <strong className="text-[10px] font-semibold text-gray-600 text-right pr-2">Attendance:</strong>
-                <p className="text-[11px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</p>
-              </div>
-            </div>
+            <table className="w-full text-xs">
+                <tbody>
+                    <tr>
+                        <td className="font-semibold text-gray-600 text-right pr-2 py-0.5 text-[10px]">Student's Name:</td>
+                        <td className="font-medium text-[11px]">{studentName}</td>
+                        <td className="font-semibold text-gray-600 text-right pr-2 py-0.5 text-[10px]">Parent's Name:</td>
+                        <td className="font-medium text-[11px]">{parentName}</td>
+                    </tr>
+                    <tr>
+                        <td className="font-semibold text-gray-600 text-right pr-2 py-0.5 text-[10px]">Class:</td>
+                        <td className="text-[11px]">{className}</td>
+                        <td className="font-semibold text-gray-600 text-right pr-2 py-0.5 text-[10px]">Roll No:</td>
+                        <td className="text-[11px]">{rollNumber}</td>
+                    </tr>
+                    <tr>
+                        <td className="font-semibold text-gray-600 text-right pr-2 py-0.5 text-[10px]">D.O.B:</td>
+                        <td className="text-[11px]">{formattedDob}</td>
+                        <td className="font-semibold text-gray-600 text-right pr-2 py-0.5 text-[10px]">Rank:</td>
+                        <td className="text-[11px]">{rank || 'N/A'}</td>
+                    </tr>
+                     <tr>
+                        <td className="font-semibold text-gray-600 text-right pr-2 py-0.5 text-[10px]">Attendance:</td>
+                        <td colSpan={3} className="text-[11px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</td>
+                    </tr>
+                </tbody>
+            </table>
           </div>
         </section>
 
@@ -208,4 +199,6 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
 ReportCard.displayName = 'ReportCard';
 
     
+    
+
     
