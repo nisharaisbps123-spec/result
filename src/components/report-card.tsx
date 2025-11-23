@@ -56,7 +56,7 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
               <AvatarFallback><School className="h-10 w-10 text-gray-600"/></AvatarFallback>
             </Avatar>
             <div>
-              <h1 className="text-3xl font-extrabold text-primary font-headline">{data.schoolName}</h1>
+              <h1 className="text-3xl font-extrabold text-primary font-headline tracking-widest">{data.schoolName}</h1>
               <p className="text-gray-600 text-sm">{data.schoolLocation}</p>
             </div>
           </div>
@@ -74,28 +74,28 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 <AvatarFallback><User className="h-12 w-12 text-gray-500"/></AvatarFallback>
             </Avatar>
             <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs w-full">
-              <div className="flex text-sm"><strong className="w-24 shrink-0 font-semibold text-xs">Student's Name:</strong><span className="truncate text-xs">{studentName}</span></div>
-              <div className="flex text-sm"><strong className="w-24 shrink-0 font-semibold text-xs">Parent's Name:</strong><span className="truncate text-xs">{parentName}</span></div>
-              <div className="flex text-sm"><strong className="w-24 shrink-0 font-semibold text-xs">Class:</strong><span className="text-xs">{className}</span></div>
-              <div className="flex text-sm"><strong className="w-24 shrink-0 font-semibold text-xs">Roll No:</strong><span className="text-xs">{rollNumber}</span></div>
-              <div className="flex col-span-2 text-sm"><strong className="w-24 shrink-0 font-semibold text-xs">Attendance:</strong><span className="text-xs">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</span></div>
+              <div className="flex text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Student's Name:</strong><span className="truncate text-[10px]">{studentName}</span></div>
+              <div className="flex text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Parent's Name:</strong><span className="truncate text-[10px]">{parentName}</span></div>
+              <div className="flex text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Class:</strong><span className="text-[10px]">{className}</span></div>
+              <div className="flex text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Roll No:</strong><span className="text-[10px]">{rollNumber}</span></div>
+              <div className="flex col-span-2 text-xs"><strong className="w-24 shrink-0 font-semibold text-[10px]">Attendance:</strong><span className="text-[10px]">{presentDays} / {totalWorkingDays} days ({attendancePercentage.toFixed(2)}%)</span></div>
             </div>
           </div>
         </section>
 
         {/* Marks Table */}
         <section className="flex-grow">
-          <h3 className="text-base font-bold mb-2 text-primary font-headline">Academic Performance</h3>
+          <h3 className="text-sm font-bold mb-2 text-primary font-headline">Academic Performance</h3>
           <Table>
             <TableHeader>
               <TableRow className="bg-gray-100">
-                <TableHead className="w-[160px] text-xs">Subject</TableHead>
-                <TableHead className="text-xs">Written</TableHead>
-                <TableHead className="text-xs">Assignment</TableHead>
-                <TableHead className="text-xs">Practical</TableHead>
-                <TableHead className="text-xs">Total</TableHead>
-                <TableHead className="text-xs">Max Marks</TableHead>
-                <TableHead className="text-xs">Grade</TableHead>
+                <TableHead className="w-[150px] text-[10px]">Subject</TableHead>
+                <TableHead className="text-[10px]">Written</TableHead>
+                <TableHead className="text-[10px]">Assignment</TableHead>
+                <TableHead className="text-[10px]">Practical</TableHead>
+                <TableHead className="text-[10px]">Total</TableHead>
+                <TableHead className="text-[10px]">Max Marks</TableHead>
+                <TableHead className="text-[10px]">Grade</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -104,22 +104,22 @@ export const ReportCard = forwardRef<HTMLDivElement, ReportCardProps>(({ data },
                 const grade = getGrade(subject.maxMarks > 0 ? (total / subject.maxMarks) * 100 : 0);
                 return (
                 <TableRow key={index}>
-                  <TableCell className="font-medium text-xs py-1.5">{subject.subjectName}</TableCell>
-                  <TableCell className="text-xs py-1.5">{subject.writtenMarks ?? '-'}</TableCell>
-                  <TableCell className="text-xs py-1.5">{subject.assignmentMarks ?? '-'}</TableCell>
-                  <TableCell className="text-xs py-1.5">{subject.practicalMarks ?? '-'}</TableCell>
-                  <TableCell className="text-xs py-1.5">{total}</TableCell>
-                  <TableCell className="text-xs py-1.5">{subject.maxMarks}</TableCell>
-                  <TableCell className="font-semibold text-xs py-1.5">{grade}</TableCell>
+                  <TableCell className="font-medium text-[10px] py-1">{subject.subjectName}</TableCell>
+                  <TableCell className="text-[10px] py-1">{subject.writtenMarks ?? '-'}</TableCell>
+                  <TableCell className="text-[10px] py-1">{subject.assignmentMarks ?? '-'}</TableCell>
+                  <TableCell className="text-[10px] py-1">{subject.practicalMarks ?? '-'}</TableCell>
+                  <TableCell className="text-[10px] py-1">{total}</TableCell>
+                  <TableCell className="text-[10px] py-1">{subject.maxMarks}</TableCell>
+                  <TableCell className="font-semibold text-[10px] py-1">{grade}</TableCell>
                 </TableRow>
               )})}
             </TableBody>
             <TableFooter>
                 <TableRow className="bg-gray-100 font-bold">
-                    <TableCell colSpan={4} className="text-xs">Grand Total</TableCell>
-                    <TableCell className="text-xs">{grandTotal}</TableCell>
-                    <TableCell className="text-xs">{totalMaxMarks}</TableCell>
-                    <TableCell className="text-xs">{overallGrade}</TableCell>
+                    <TableCell colSpan={4} className="text-[10px]">Grand Total</TableCell>
+                    <TableCell className="text-[10px]">{grandTotal}</TableCell>
+                    <TableCell className="text-[10px]">{totalMaxMarks}</TableCell>
+                    <TableCell className="text-[10px]">{overallGrade}</TableCell>
                 </TableRow>
             </TableFooter>
           </Table>
